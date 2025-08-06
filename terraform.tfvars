@@ -2,7 +2,7 @@
 #FOR UBUNTU SERVER 22.04 USE THIS AMI = "ami-09b0a86a2c84101e1"
 #FOR WINDOWS USE THIS AMI = "ami-0c0d49e8adba807ec"
 
-aws_region     = "ap-south-1"
+aws_region = "ap-south-1"
 
 # VPC configurations
 vpcs = {
@@ -12,8 +12,8 @@ vpcs = {
     public_subnets     = ["10.100.0.0/20"]
     private_subnets    = ["10.100.32.0/20"]
     create_nat_gateway = true
-    enable_flow_logs = true
-    flow_log_bucket = "zarthi-dev-vpc-flow-logs"
+    enable_flow_logs   = true
+    flow_log_bucket    = "zarthi-dev-vpc-flow-logs"
   }
 }
 
@@ -95,10 +95,10 @@ security_groups_ids = [
       }
     ]
   },
-# SG FOR windows server
+  # SG FOR windows server
   {
-    name          = "zarthi-dev-win-sg"
-    vpc_key       = "DEV"
+    name    = "zarthi-dev-win-sg"
+    vpc_key = "DEV"
     ingress_rules = [
       {
         description = "Allow RDP access for centilytics IPs"
@@ -136,9 +136,51 @@ s3_buckets = {
       block_public_policy     = true
       restrict_public_buckets = true
     }
-    versioning   = true
-    encryption   = true
-    apply_policy = false
-    bucket_logging      = false
+    versioning     = true
+    encryption     = true
+    apply_policy   = false
+    bucket_logging = false
   }
 }
+
+
+ecr_repositories = [
+  {
+    name                 = "zarthi-dev-ecr"
+    image_tag_mutability = "IMMUTABLE"
+    scan_on_push         = true
+    encryption_type      = "KMS"
+    kms_key_arn          = ""
+
+    lifecycle_policy = {
+      rule_priority = 1
+      description   = "Expire untagged images after 30 days"
+      tag_status    = "untagged"
+      count_type    = "sinceImagePushed"
+      count_number  = 30
+      count_unit    = "days"
+    }
+  }
+]
+
+common_tags = {
+  Environment = "dev"
+  Owner       = "DevOps"
+  Terraform   = "true"
+}
+
+
+
+
+origins = [
+  {
+    domain_name = "zarthi-dev.s3.amazonaws.com"
+    origin_id   = "s3-origin"
+    origin_type = "s3"
+  },
+  {
+    domain_name = "zarthi-dev-1449760593.ap-south-1.elb.amazonaws.com"
+    origin_id   = "alb-origin"
+    origin_type = "alb"
+  }
+]

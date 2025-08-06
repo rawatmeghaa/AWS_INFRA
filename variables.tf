@@ -44,7 +44,7 @@ variable "instances" {
     ebs_volume_type           = string
     ebs_volume_size           = number
     security_group_name       = string
-    key_name              = string 
+    key_name                  = string
     secondary_ebs_volume_type = optional(string)
     secondary_ebs_volume_size = optional(number)
     os_type                   = string
@@ -96,5 +96,41 @@ variable "s3_buckets" {
     encryption   = optional(bool)
     apply_policy = optional(bool)
     policy       = optional(string) # This line ensures a policy can be provided
+  }))
+}
+
+
+
+variable "ecr_repositories" {
+  description = "List of ECR repositories to create"
+  type = list(object({
+    name                 = string
+    image_tag_mutability = string
+    scan_on_push         = bool
+    encryption_type      = string
+    kms_key_arn          = string
+    lifecycle_policy = optional(object({
+      rule_priority   = number
+      description     = string
+      tag_status      = string
+      tag_prefix_list = optional(list(string))
+      count_type      = string
+      count_number    = number
+      count_unit      = optional(string)
+    }))
+  }))
+}
+
+variable "common_tags" {
+  description = "Common tags for resources"
+  type        = map(string)
+}
+
+variable "origins" {
+  description = "List of CloudFront origins"
+  type = list(object({
+    domain_name = string
+    origin_id   = string
+    origin_type = string
   }))
 }

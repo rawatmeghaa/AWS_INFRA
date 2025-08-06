@@ -49,5 +49,18 @@ module "s3_buckets" {
 }
 
 
+module "ecr_repos" {
+  source           = "./modules/ecr"
+  ecr_repositories = var.ecr_repositories
+  common_tags      = var.common_tags
+}
 
 
+module "cloudfront" {
+  for_each = {
+    for idx, origin in var.origins : idx => origin
+  }
+
+  source = "./modules/cloudfront"
+  origin = each.value
+}
