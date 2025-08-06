@@ -1,0 +1,8 @@
+# Terraform files to ignore
+*.tfstate
+*.tfstate.backup
+*.tfvars
+.terraform/
+crash.log
+*.log
+.terraform/

@@ -134,3 +134,22 @@ variable "origins" {
     origin_type = string
   }))
 }
+
+
+
+
+variable "albs" {
+  description = "Map of ALB configurations"
+  type = map(object({
+    alb_name              = string
+    alb_internal          = bool
+    listener_port         = number
+    listener_protocol     = string
+    target_group_port     = number
+    target_group_protocol = string
+    vpc_id                = string
+    subnet_ids            = list(string)
+    ingress_cidrs         = list(string)
+    tags                  = map(string)
+  }))
+}

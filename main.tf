@@ -64,3 +64,21 @@ module "cloudfront" {
   source = "./modules/cloudfront"
   origin = each.value
 }
+
+
+module "alb" {
+  source = "./module"
+
+  for_each = var.albs
+
+  alb_name              = each.value.alb_name
+  alb_internal          = each.value.alb_internal
+  listener_port         = each.value.listener_port
+  listener_protocol     = each.value.listener_protocol
+  target_group_port     = each.value.target_group_port
+  target_group_protocol = each.value.target_group_protocol
+  vpc_id                = each.value.vpc_id
+  subnet_ids            = each.value.subnet_ids
+  ingress_cidrs         = each.value.ingress_cidrs
+  tags                  = each.value.tags
+}

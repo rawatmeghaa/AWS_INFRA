@@ -143,6 +143,7 @@ s3_buckets = {
   }
 }
 
+#ECR
 
 ecr_repositories = [
   {
@@ -170,7 +171,7 @@ common_tags = {
 }
 
 
-
+#Cloudfront
 
 origins = [
   {
@@ -184,3 +185,40 @@ origins = [
     origin_type = "alb"
   }
 ]
+
+
+#ALB
+
+albs = {
+  demo-alb = {
+    alb_name              = "alb-1"
+    alb_internal          = false
+    listener_port         = 80
+    listener_protocol     = "HTTP"
+    target_group_port     = 80
+    target_group_protocol = "HTTP"
+    vpc_id                = "vpc-0ff7820c1c10415e2"
+    subnet_ids            = ["subnet-0e2add28590b773a7", "subnet-039b835ce74975e31"]
+    ingress_cidrs         = ["0.0.0.0/0"]
+    tags = {
+      Environment = "stage"
+      Owner       = "stage-user"
+    }
+  }
+
+  app-alb = {
+    alb_name              = "alb-2"
+    alb_internal          = true
+    listener_port         = 443
+    listener_protocol     = "HTTP"
+    target_group_port     = 8080
+    target_group_protocol = "HTTP"
+    vpc_id                = "vpc-0ff7820c1c10415e2"
+    subnet_ids            = ["subnet-0e2add28590b773a7", "subnet-039b835ce74975e31"]
+    ingress_cidrs         = ["10.0.0.0/16"]
+    tags = {
+      Environment = "stage"
+      Owner       = "stage-user"
+    }
+  }
+}
